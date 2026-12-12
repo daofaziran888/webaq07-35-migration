@@ -10,8 +10,15 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:ui": "vitest --ui",
+    "test:handoff": "node --test scripts/handoff.test.mjs",
     "publish-proof": "node scripts/publish-proof.mjs",
-    "locate-proof": "node scripts/locate-proof.mjs"
+    "locate-proof": "node scripts/locate-proof.mjs",
+    "archive-sources": "node scripts/archive-map-sources.mjs",
+    "map-probe": "node scripts/map-probe.mjs",
+    "deploy-registry": "node scripts/deploy-registry.mjs",
+    "serve-proof": "node scripts/serve-deploy.mjs",
+    "handoff": "node scripts/handoff.mjs",
+    "handoff-scenario": "node scripts/handoff-scenario.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",

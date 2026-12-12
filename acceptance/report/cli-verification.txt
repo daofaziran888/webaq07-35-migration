@@ -1,0 +1,351 @@
+== 1) EDITION-02 真实浏览器报错坐标（来自 Playwright 证据） ==
+$ node scripts/locate-proof.mjs proof-releases/EDITION-02 assets/app-CbGMY5gk.js 27 303
+{"edition":"EDITION-02","source":"../../src/proof/diagnostic.ts","line":8,"column":9,"sourcePath":"/workspace/frontend/proof-releases/EDITION-02/private/source/src/proof/diagnostic.ts","sourceSha256":"8b55bbcf9b102506158058af3485c878c6e716ba9d607159178538b180334c66","sourceArchived":true}
+exit=0
+
+== 2) EDITION-01 上一印次坐标（其签发 map 的有效映射坐标） ==
+$ node scripts/locate-proof.mjs proof-releases/EDITION-01 assets/app-CX5VmhxY.js 18 3363
+{"edition":"EDITION-01","source":"../../src/App.vue","line":21,"column":7,"sourcePath":"/workspace/frontend/proof-releases/EDITION-01/private/source/src/App.vue","sourceSha256":"9154d359b20b7335efb2b72c2af35b6fb7f62bfebf96a13d108aacf1cb39aec8","sourceArchived":true}
+exit=0
+
+== 3) 错用 EDITION-02 回执定位 EDITION-01 脚本：必须拒绝（NO_MAPPING） ==
+{"ok":false,"code":"NO_MAPPING","message":"印次 EDITION-02 的签发回执没有脚本 assets/app-CX5VmhxY.js 或其调试资料"}
+exit=1（期望非 0）
+
+== 4) 反向错用 EDITION-01 回执定位 EDITION-02 脚本：必须拒绝 ==
+{"ok":false,"code":"NO_MAPPING","message":"印次 EDITION-01 的签发回执没有脚本 assets/app-CbGMY5gk.js 或其调试资料"}
+exit=1（期望非 0）
+
+== 5) 两份签发回执哈希完整性 ==
+$ node -e import('./scripts/lib/locate.mjs').then(async m=>{for(const e of ['EDITION-01','EDITION-02']){const r=await m.verifyReceipt('proof-releases/'+e);console.log(e,JSON.stringify({ok:r.ok,failures:r.failures.length}))}})
+EDITION-01 {"ok":true,"failures":0}
+EDITION-02 {"ok":true,"failures":0}
+exit=0
+
+== 6) 迁移交接台账状态 ==
+$ node scripts/handoff.mjs status MIG-20261212-H1
+{
+  "id": "MIG-20261212-H1",
+  "schema": 1,
+  "kind": "migration-handoff",
+  "createdAt": "2026-12-12T07:31:49.157Z",
+  "updatedAt": "2026-12-12T07:31:49.294Z",
+  "from": {
+    "edition": "EDITION-01",
+    "releaseDir": "/workspace/frontend/proof-releases/EDITION-01",
+    "publicPrefix": "/"
+  },
+  "to": {
+    "edition": "EDITION-02",
+    "releaseDir": "/workspace/frontend/proof-releases/EDITION-02",
+    "publicPrefix": "/editions/EDITION-02/"
+  },
+  "baseUrl": "http://127.0.0.1:5173",
+  "checks": {
+    "publicDelivery": {
+      "status": "passed",
+      "verifiedAt": "2026-12-12T07:31:49.210Z",
+      "baseUrl": "http://127.0.0.1:5173",
+      "resources": [
+        {
+          "path": "assets/app-CbGMY5gk.js",
+          "url": "http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js",
+          "status": 200,
+          "sha256Match": true,
+          "ok": true,
+          "error": null
+        },
+        {
+          "path": "assets/app-Dvjpi1KB.css",
+          "url": "http://127.0.0.1:5173/editions/EDITION-02/assets/app-Dvjpi1KB.css",
+          "status": 200,
+          "sha256Match": true,
+          "ok": true,
+          "error": null
+        },
+        {
+          "path": "assets/desk-n9VF9SnN.js",
+          "url": "http://127.0.0.1:5173/editions/EDITION-02/assets/desk-n9VF9SnN.js",
+          "status": 200,
+          "sha256Match": true,
+          "ok": true,
+          "error": null
+        },
+        {
+          "path": "assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "url": "http://127.0.0.1:5173/editions/EDITION-02/assets/modulepreload-polyfill-B5Qt9EMX.js",
+          "status": 200,
+          "sha256Match": true,
+          "ok": true,
+          "error": null
+        },
+        {
+          "path": "desk.html",
+          "url": "http://127.0.0.1:5173/editions/EDITION-02/desk.html",
+          "status": 200,
+          "sha256Match": true,
+          "ok": true,
+          "error": null
+        },
+        {
+          "path": "edition.json",
+          "url": "http://127.0.0.1:5173/editions/EDITION-02/edition.json",
+          "status": 200,
+          "sha256Match": true,
+          "ok": true,
+          "error": null
+        },
+        {
+          "path": "index.html",
+          "url": "http://127.0.0.1:5173/editions/EDITION-02/index.html",
+          "status": 200,
+          "sha256Match": true,
+          "ok": true,
+          "error": null
+        }
+      ]
+    },
+    "privateMapping": {
+      "status": "passed",
+      "completedAt": "2026-12-12T07:31:49.292Z",
+      "tickets": [
+        {
+          "ticketId": "T-H1-01",
+          "edition": "EDITION-01",
+          "script": "assets/app-CX5VmhxY.js",
+          "line": 18,
+          "column": 3363,
+          "reason": "切换期旧印次页报错；首次按最新目录 EDITION-02 定位，回执无该脚本（报错印次与定位目录不一致），登记待补映射记录",
+          "reportedFrom": "EDITION-01-browser-tab",
+          "status": "resolved",
+          "createdAt": "2026-12-12T07:31:49.280Z",
+          "resolution": {
+            "correctEdition": "EDITION-01",
+            "edition": "EDITION-01",
+            "source": "../../src/App.vue",
+            "line": 21,
+            "column": 7,
+            "sourcePath": "/workspace/frontend/proof-releases/EDITION-01/private/source/src/App.vue",
+            "sourceSha256": "9154d359b20b7335efb2b72c2af35b6fb7f62bfebf96a13d108aacf1cb39aec8",
+            "sourceArchived": true,
+            "note": "改按报错印次 EDITION-01 自己的回执与私有 map 定位成功；EDITION-02 源码未被错用"
+          },
+          "resolvedAt": "2026-12-12T07:31:49.292Z"
+        }
+      ],
+      "drills": [
+        {
+          "name": "EDITION-02 真实浏览器报错",
+          "edition": "EDITION-02",
+          "script": "assets/app-CbGMY5gk.js",
+          "coords": {
+            "line": 27,
+            "column": 303
+          },
+          "result": {
+            "source": "../../src/proof/diagnostic.ts",
+            "line": 8,
+            "column": 9
+          },
+          "at": "2026-12-12T07:31:49.292Z"
+        },
+        {
+          "name": "EDITION-01 上一印次坐标核查",
+          "edition": "EDITION-01",
+          "script": "assets/app-CX5VmhxY.js",
+          "coords": {
+            "script": "assets/app-CX5VmhxY.js",
+            "line": 18,
+            "column": 3363
+          },
+          "result": {
+            "source": "../../src/App.vue",
+            "line": 21,
+            "column": 7
+          },
+          "at": "2026-12-12T07:31:49.292Z"
+        },
+        {
+          "name": "错用新回执定位旧脚本守卫",
+          "edition": "EDITION-02",
+          "rejectedWith": "NO_MAPPING",
+          "at": "2026-12-12T07:31:49.292Z"
+        }
+      ]
+    }
+  },
+  "interim": {
+    "policy": "deliver-public",
+    "decidedAt": "2026-12-12T07:31:49.213Z"
+  },
+  "claims": [
+    {
+      "claimId": "CLM-1212H1-01",
+      "handoffId": "MIG-20261212-H1",
+      "edition": "EDITION-02",
+      "operator": "北岭中学印务室（印务经办人）",
+      "school": "北岭中学",
+      "paper": "BLZX-2026-Q1-YW",
+      "claimedAt": "2026-12-12T07:31:49.283Z",
+      "entryUrl": "http://127.0.0.1:5173/editions/EDITION-02/print-proofs",
+      "phase": "interim",
+      "errorRefs": [
+        {
+          "edition": "EDITION-02",
+          "script": "assets/app-CbGMY5gk.js",
+          "line": 27,
+          "column": 303,
+          "message": "[proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z",
+          "resolution": {
+            "source": "../../src/proof/diagnostic.ts",
+            "line": 8,
+            "column": 9,
+            "sourcePath": "/workspace/frontend/proof-releases/EDITION-02/private/source/src/proof/diagnostic.ts",
+            "sourceArchived": true
+          }
+        }
+      ]
+    }
+  ],
+  "switch": {
+    "switchId": "SW-1212H1-01",
+    "handoffId": "MIG-20261212-H1",
+    "receiptRef": "MIG-20261212-H1",
+    "at": "2026-12-12T07:31:49.294Z",
+    "kind": "supplement-evidence",
+    "classificationReason": "映射待补期间已有 CLM-1212H1-01 领取 EDITION-02，本次切换是对已领取新件的补证",
+    "supplementClaims": [
+      "CLM-1212H1-01"
+    ],
+    "transferClaimId": null,
+    "mappingDrills": [
+      {
+        "name": "EDITION-02 真实浏览器报错",
+        "edition": "EDITION-02",
+        "script": "assets/app-CbGMY5gk.js",
+        "coords": {
+          "line": 27,
+          "column": 303
+        },
+        "result": {
+          "source": "../../src/proof/diagnostic.ts",
+          "line": 8,
+          "column": 9
+        },
+        "at": "2026-12-12T07:31:49.292Z"
+      },
+      {
+        "name": "EDITION-01 上一印次坐标核查",
+        "edition": "EDITION-01",
+        "script": "assets/app-CX5VmhxY.js",
+        "coords": {
+          "script": "assets/app-CX5VmhxY.js",
+          "line": 18,
+          "column": 3363
+        },
+        "result": {
+          "source": "../../src/App.vue",
+          "line": 21,
+          "column": 7
+        },
+        "at": "2026-12-12T07:31:49.292Z"
+      },
+      {
+        "name": "错用新回执定位旧脚本守卫",
+        "edition": "EDITION-02",
+        "rejectedWith": "NO_MAPPING",
+        "at": "2026-12-12T07:31:49.292Z"
+      }
+    ]
+  },
+  "events": [
+    {
+      "at": "2026-12-12T07:31:49.157Z",
+      "type": "init",
+      "detail": {
+        "from": "EDITION-01",
+        "to": "EDITION-02"
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.161Z",
+      "type": "migration-receipt-issued",
+      "detail": {
+        "text": "/workspace/frontend/proof-releases/migration/receipts/MIG-20261212-H1-migration-receipt.txt",
+        "html": "/workspace/frontend/proof-releases/migration/receipts/MIG-20261212-H1-migration-receipt.html"
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.210Z",
+      "type": "verify-public",
+      "detail": {
+        "passed": true,
+        "resourceCount": 7
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.213Z",
+      "type": "set-interim-policy",
+      "detail": {
+        "policy": "deliver-public"
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.280Z",
+      "type": "file-pending-mapping",
+      "detail": {
+        "ticketId": "T-H1-01",
+        "edition": "EDITION-01",
+        "script": "assets/app-CX5VmhxY.js"
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.283Z",
+      "type": "claim",
+      "detail": {
+        "claimId": "CLM-1212H1-01",
+        "edition": "EDITION-02",
+        "phase": "interim"
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.292Z",
+      "type": "resolve-pending-mapping",
+      "detail": {
+        "ticketId": "T-H1-01",
+        "resolution": {
+          "correctEdition": "EDITION-01",
+          "edition": "EDITION-01",
+          "source": "../../src/App.vue",
+          "line": 21,
+          "column": 7,
+          "sourcePath": "/workspace/frontend/proof-releases/EDITION-01/private/source/src/App.vue",
+          "sourceSha256": "9154d359b20b7335efb2b72c2af35b6fb7f62bfebf96a13d108aacf1cb39aec8",
+          "sourceArchived": true,
+          "note": "改按报错印次 EDITION-01 自己的回执与私有 map 定位成功；EDITION-02 源码未被错用"
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.292Z",
+      "type": "mapping-completed",
+      "detail": {
+        "drills": 3
+      }
+    },
+    {
+      "at": "2026-12-12T07:31:49.294Z",
+      "type": "switch",
+      "detail": {
+        "switchId": "SW-1212H1-01",
+        "kind": "supplement-evidence"
+      }
+    }
+  ],
+  "schoolContext": {
+    "school": "北岭中学",
+    "paper": "BLZX-2026-Q1-YW"
+  }
+}
+exit=0
+CLI 核查完成：/workspace/acceptance/report/cli-verification.txt

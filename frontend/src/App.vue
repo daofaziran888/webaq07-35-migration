@@ -2,6 +2,10 @@
   <div class="app-shell">
     <aside class="app-side">
       <h1 class="app-title">试卷审校编辑台</h1>
+      <div class="app-edition" data-testid="app-edition-badge" :title="editionInfo?.publicPrefix ?? ''">
+        <span class="app-edition-name">印次 {{ editionInfo?.edition ?? '…' }}</span>
+        <span v-if="editionInfo?.editionLabel" class="app-edition-label">{{ editionInfo.editionLabel }}</span>
+      </div>
       <nav class="nav-list">
         <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
@@ -18,5 +22,14 @@
 </template>
 
 <script setup lang="ts">
+import { watch } from 'vue'
+import { editionInfo } from '@/edition/runtime'
+
+watch(editionInfo, (manifest) => {
+  if (manifest && manifest.edition !== 'DEV') {
+    document.title = `试卷审校编辑台 · ${manifest.edition}`
+  }
+}, { immediate: true })
+
 const navItems = [{ label: "运营概览", path: "/" }, { label: "题目编辑", path: "/question" }, { label: "选项编排", path: "/option" }, { label: "答案设置", path: "/answer" }, { label: "审校意见", path: "/correction" }, { label: "知识点标注", path: "/knowledge" }, { label: "难度等级", path: "/difficulty" }, { label: "试卷组合", path: "/paper" }, { label: "修改痕迹", path: "/trace" }, { label: "题目来源", path: "/origin" }, { label: "复核记录", path: "/review" }, { label: "题型分类", path: "/type" }, { label: "版面排布", path: "/layout" }, { label: "密封信息", path: "/seal" }, { label: "印制登记", path: "/print" }, { label: "印制校样", path: "/print-proofs" }, { label: "回收记录", path: "/recall" }, { label: "审校交接", path: "/handover" }, { label: "统计报表", path: "/report" }, { label: "质量稽核", path: "/audit" }]
 </script>

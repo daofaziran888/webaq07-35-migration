@@ -3,6 +3,11 @@
     <header class="page-head">
       <div><h2>印制校样</h2><p class="page-desc">登记校样、核对印制范围并签发考生版。</p></div>
     </header>
+    <p class="edition-strip" data-testid="proof-edition" aria-live="polite">
+      <span class="edition-chip">本次印次 {{ editionInfo?.edition ?? '…' }}</span>
+      <span v-if="editionInfo?.publicPrefix">交付目录 {{ editionInfo.publicPrefix }}</span>
+      <span v-if="editionInfo?.publishedAt">签发时间 {{ formatTime(editionInfo.publishedAt) }}</span>
+    </p>
     <form class="filter-bar" @submit.prevent="register">
       <label class="filter-item">试卷号<input v-model.trim="draft.paper" required></label>
       <label class="filter-item">题号<input v-model.trim="draft.number" required></label>
@@ -34,6 +39,12 @@
       <button class="btn" type="submit" :disabled="!available.length">下载考生校样</button>
       <p aria-live="polite">{{ available.length }} 题可签发</p>
     </form>
+    <div class="maintenance-slot">
+      <button type="button" class="btn ghost" data-testid="maintenance-diag" @click="runDiagnostic">
+        维护自检：触发一次本印次脚本报错
+      </button>
+      <span v-if="diagHint" role="status">{{ diagHint }}</span>
+    </div>
   </section>
 </template>
 
@@ -43,13 +54,22 @@ import { proofHTML } from '@/proof/content'
 import { listProofs, markProof, registerProof } from '@/proof/records'
 import type { ProofInput, ProofStatus } from '@/proof/records'
 import { downloadPrintDocument, printableProofs } from '@/proof/printing'
+import { triggerProofDiagnostic } from '@/proof/diagnostic'
+import { editionInfo } from '@/edition/runtime'
 
 const draft = reactive<ProofInput>({ paper: '', number: '', body: '', audience: '考生', note: '' })
 const proofs = ref(listProofs())
 const message = ref('')
+const diagHint = ref('')
 const issuePaper = ref('')
 const papers = computed(() => Array.from(new Set(proofs.value.map(proof => proof.paper))))
 const available = computed(() => printableProofs(proofs.value, issuePaper.value))
+
+function formatTime(value?: string): string {
+  if (!value) return ''
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString('zh-CN', { hour12: false })
+}
 
 function register(): void {
   try {
@@ -80,5 +100,13 @@ function issue(): void {
   }
   downloadPrintDocument(latest, issuePaper.value)
   message.value = '已下载考生校样'
+}
+
+// 延迟到事件处理之外抛出，使浏览器产生未捕获错误并在报错栈中给出
+// 本印次发布脚本的精确行、列，供维护端按回执定位源码。
+function runDiagnostic(): void {
+  diagHint.value = '已触发自检报错，请在浏览器控制台查看 assets 脚本坐标并交维护定位'
+  const edition = editionInfo.value?.edition ?? 'UNKNOWN'
+  setTimeout(() => triggerProofDiagnostic(edition), 0)
 }
 </script>

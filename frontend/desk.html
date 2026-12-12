@@ -1,3 +1,24 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title>
+<style>
+  body { margin: 0; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f2f5f0; color: #1f2937; }
+  .desk-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #10231c; color: #e5e7eb; }
+  .desk-top a { color: #9be7c4; text-decoration: none; font-size: 14px; }
+  .edition-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #2f6b52; background: #175849; color: #eafff5; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; letter-spacing: .5px; }
+  .edition-badge .edition-prefix { color: #9be7c4; font-weight: 400; }
+  main { max-width: 860px; margin: 24px auto; padding: 0 20px; }
+  h1 { font-size: 22px; }
+  label { display: block; font-size: 14px; margin: 12px 0 6px; color: #50665e; }
+  textarea { width: 100%; min-height: 180px; box-sizing: border-box; border: 1px solid #cfdbd5; border-radius: 8px; padding: 10px; font-size: 14px; }
+  button { margin-top: 10px; border: 1px solid #175849; background: #175849; color: #fff; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+  article { margin-top: 20px; background: #fff; border: 1px solid #cfdbd5; border-radius: 10px; padding: 16px 18px; line-height: 1.8; }
+  article p { margin: .4em 0; }
+  article ul, article ol { padding-left: 1.4em; }
+</style>
+</head>
+<body>
+<header class="desk-top">
+  <a href="./index.html" data-testid="desk-back">← 返回工作台（本印次入口）</a>
+  <span id="desk-edition-badge" class="edition-badge" data-testid="desk-edition-badge" aria-live="polite">印次读取中…</span>
+</header>
+<main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>

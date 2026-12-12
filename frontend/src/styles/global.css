@@ -10,6 +10,15 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .app-shell { display: flex; min-height: 100vh; }
 .app-side { width: 220px; background: #101828; color: #e5e7eb; padding: 16px 12px; }
 .app-title { font-size: 16px; margin: 0 0 16px; }
+.app-edition { display: flex; flex-direction: column; gap: 2px; margin: -6px 0 14px; padding: 8px 10px; border: 1px solid #263449; border-radius: 8px; background: #162033; }
+.app-edition-name { font-size: 13px; font-weight: 700; color: #8fd0ff; letter-spacing: .5px; }
+.app-edition-label { font-size: 11px; color: #94a3b8; }
+.entry-nav { padding: 8px 20px; background: #101828; }
+.entry-nav a { color: #93c5fd; font-size: 13px; text-decoration: none; }
+.edition-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 12px; font-size: 13px; color: #50665e; }
+.edition-chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 12px; font-weight: 700; background: #175849; color: #eafff5; }
+.maintenance-slot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.maintenance-slot .btn { font-size: 12px; color: var(--muted); }
 .nav-list { display: flex; flex-direction: column; gap: 4px; }
 .nav-item { color: #cbd5e1; text-decoration: none; padding: 6px 8px; border-radius: 6px; font-size: 13px; }
 .nav-item.router-link-active { background: #1f6feb; color: #fff; }

@@ -1,0 +1,222 @@
+{
+  "task": "proof-subdir-migration-acceptance",
+  "startedAt": "2026-12-12T07:31:44.338687+00:00",
+  "finishedAt": "2026-12-12T07:31:49.003465+00:00",
+  "baseUrl": "http://127.0.0.1:5173",
+  "checks": [
+    {
+      "id": "http-health",
+      "name": "部署服务健康检查",
+      "passed": true,
+      "detail": "{\n  \"ok\": true,\n  \"service\": \"proof-deploy\",\n  \"editions\": [\n    \"EDITION-02\",\n    \"EDITION-01\"\n  ]\n}"
+    },
+    {
+      "id": "e02-direct-edition",
+      "name": "EDITION-02 直达印制校样显示对应印次",
+      "passed": true,
+      "detail": "本次印次 EDITION-02 交付目录 /editions/EDITION-02/ 签发时间 2026/12/12 07:13:59"
+    },
+    {
+      "id": "e02-direct-school-data",
+      "name": "EDITION-02 校样页含合成学校示例数据",
+      "passed": true,
+      "detail": "missing=[]; tableChars=729"
+    },
+    {
+      "id": "e02-resource-app-200",
+      "name": "EDITION-02 发布脚本按子目录相对路径领取成功",
+      "passed": true,
+      "detail": "{'url': 'http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js', 'status': 200, 'content_type': 'text/javascript; charset=utf-8'}"
+    },
+    {
+      "id": "e02-no-root-asset",
+      "name": "EDITION-02 页面不回退请求站点根 /assets",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "id": "e02-no-failed-resources",
+      "name": "EDITION-02 直达页所有资源取到（无 4xx/5xx、无失败）",
+      "passed": true,
+      "detail": "failed=[]; bad=[]; consoleErrors=[]"
+    },
+    {
+      "id": "e02-claim-download",
+      "name": "EDITION-02 子目录入口实际领取考生校样（仅考生+准印，排除内部题）",
+      "passed": true,
+      "detail": "file=proof-BLZX-2026-Q1-YW.html, suggested=proof-BLZX-2026-Q1-YW.html, bytes=669"
+    },
+    {
+      "id": "e02-browser-error-captured",
+      "name": "捕获 EDITION-02 浏览器脚本报错及 assets 坐标",
+      "passed": true,
+      "detail": "{\"script\": \"assets/app-CbGMY5gk.js\", \"line\": 27, \"column\": 303, \"fullScriptUrl\": \"http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js\", \"message\": \"[proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z\", \"stack\": \"Error: [proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z\\n    at vd (http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js"
+    },
+    {
+      "id": "e02-error-edition-marked",
+      "name": "报错信息携带 EDITION-02 印次标记",
+      "passed": true,
+      "detail": "[proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z"
+    },
+    {
+      "id": "e02-desk-edition-badge",
+      "name": "EDITION-02 现场简报页显示同一印次",
+      "passed": true,
+      "detail": "印次 EDITION-02 /editions/EDITION-02/"
+    },
+    {
+      "id": "e02-desk-bulletin-data",
+      "name": "现场简报渲染合成学校简报内容（保留列表/强调）",
+      "passed": true,
+      "detail": "北岭中学 2026 年秋季第一次月考印制现场简报：\n\n本次两个印次（EDITION-01 根目录原件、EDITION-02 子目录交付）在同一部署环境并行领取，校样资源均按印次目录加载。\n\n· 七年级语文卷 BLZX-2026-Q1-YW：3 道考生题已准印\n· 七年级数学卷 BLZX-2026-Q1-SX：2 道考生"
+    },
+    {
+      "id": "e02-desk-back-relative",
+      "name": "简报返回链接为印次内相对入口 ./index.html",
+      "passed": true,
+      "detail": "href=./index.html"
+    },
+    {
+      "id": "e02-desk-return-same-edition",
+      "name": "从简报返回后停留在 EDITION-02 入口",
+      "passed": true,
+      "detail": "http://127.0.0.1:5173/editions/EDITION-02/index.html"
+    },
+    {
+      "id": "e02-desk-to-proof",
+      "name": "简报返回后经导航进入 EDITION-02 印制校样且数据齐全",
+      "passed": true,
+      "detail": "http://127.0.0.1:5173/editions/EDITION-02/print-proofs"
+    },
+    {
+      "id": "e02-desk-resources-ok",
+      "name": "简报及返回链路资源全部取到",
+      "passed": true,
+      "detail": "failed=[]; bad=[]"
+    },
+    {
+      "id": "e01-root-entry",
+      "name": "EDITION-01 根目录原公开入口仍打开旧工作台",
+      "passed": true,
+      "detail": "http://127.0.0.1:5173/"
+    },
+    {
+      "id": "e01-root-proof-data",
+      "name": "EDITION-01 根目录 /print-proofs 可见同一合成学校数据",
+      "passed": true,
+      "detail": "试卷号\t题号\t用途\t校样预览\t内部备注\t状态\t办理\nBLZX-2026-Q1-YW\tYW-01\t考生\t\n\n下列词语中，加点字注音全部正确的一项是（　）\n\n北岭（běi lǐng）　栈道（zhàn dào）\n修葺（xiū qì）　镌刻（juā"
+    },
+    {
+      "id": "e01-root-old-asset-200",
+      "name": "EDITION-01 原绝对路径 /assets 脚本仍按原公开链接领取",
+      "passed": true,
+      "detail": "{'url': 'http://127.0.0.1:5173/assets/app-CX5VmhxY.js', 'status': 200, 'content_type': 'text/javascript; charset=utf-8'}"
+    },
+    {
+      "id": "e01-root-resources-ok",
+      "name": "EDITION-01 根目录页面资源无失败",
+      "passed": true,
+      "detail": "failed=[]; bad=[]"
+    },
+    {
+      "id": "e01-desk-original-link",
+      "name": "EDITION-01 简报页保留原公开链接结构（返回 /）",
+      "passed": true,
+      "detail": "href=/"
+    },
+    {
+      "id": "e01-desk-return-root",
+      "name": "EDITION-01 从简报返回根工作台成功",
+      "passed": true,
+      "detail": "http://127.0.0.1:5173/"
+    },
+    {
+      "id": "secrecy-map-e02",
+      "name": "公开请求取不到调试资料/回执：/editions/EDITION-02/assets/app-CbGMY5gk.js.map",
+      "passed": true,
+      "detail": "status=404, leaked=False"
+    },
+    {
+      "id": "secrecy-map-e01",
+      "name": "公开请求取不到调试资料/回执：/assets/app-CX5VmhxY.js.map",
+      "passed": true,
+      "detail": "status=404, leaked=False"
+    },
+    {
+      "id": "secrecy-receipt-e02-private",
+      "name": "公开请求取不到调试资料/回执：/editions/EDITION-02/private/receipt.json",
+      "passed": true,
+      "detail": "status=404, leaked=False"
+    },
+    {
+      "id": "secrecy-receipt-e01-private",
+      "name": "公开请求取不到调试资料/回执：/private/receipt.json",
+      "passed": true,
+      "detail": "status=404, leaked=False"
+    },
+    {
+      "id": "secrecy-traversal-private",
+      "name": "公开请求取不到调试资料/回执：/editions/EDITION-02/%2e%2e/%2e%2e/private/receipt.json",
+      "passed": true,
+      "detail": "status=404, leaked=False"
+    },
+    {
+      "id": "secrecy-pending-tickets",
+      "name": "公开请求取不到调试资料/回执：/editions/EDITION-02/private/pending-mappings.json",
+      "passed": true,
+      "detail": "status=404, leaked=False"
+    },
+    {
+      "id": "public-edition-manifest",
+      "name": "公开 edition.json 可领取且印次为 EDITION-02",
+      "passed": true,
+      "detail": "status=200, edition=EDITION-02"
+    }
+  ],
+  "httpFindings": {
+    "map-e02": {
+      "url": "http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js.map",
+      "status": 404,
+      "leaked": false
+    },
+    "map-e01": {
+      "url": "http://127.0.0.1:5173/assets/app-CX5VmhxY.js.map",
+      "status": 404,
+      "leaked": false
+    },
+    "receipt-e02-private": {
+      "url": "http://127.0.0.1:5173/editions/EDITION-02/private/receipt.json",
+      "status": 404,
+      "leaked": false
+    },
+    "receipt-e01-private": {
+      "url": "http://127.0.0.1:5173/private/receipt.json",
+      "status": 404,
+      "leaked": false
+    },
+    "traversal-private": {
+      "url": "http://127.0.0.1:5173/editions/EDITION-02/%2e%2e/%2e%2e/private/receipt.json",
+      "status": 404,
+      "leaked": false
+    },
+    "pending-tickets": {
+      "url": "http://127.0.0.1:5173/editions/EDITION-02/private/pending-mappings.json",
+      "status": 404,
+      "leaked": false
+    }
+  },
+  "edition02ErrorCoords": {
+    "script": "assets/app-CbGMY5gk.js",
+    "line": 27,
+    "column": 303,
+    "fullScriptUrl": "http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js",
+    "message": "[proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z",
+    "stack": "Error: [proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z\n    at vd (http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js:27:303)\n    at http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js:27:1720",
+    "edition": "EDITION-02"
+  },
+  "summary": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0
+  }
+}

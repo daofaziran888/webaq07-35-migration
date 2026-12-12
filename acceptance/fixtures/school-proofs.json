@@ -1,0 +1,85 @@
+{
+  "school": {
+    "name": "北岭中学",
+    "district": "北岭区",
+    "exam": "2026 年秋季学期第一次月考",
+    "operator": "北岭中学印务室",
+    "briefingTitle": "北岭中学现场简报"
+  },
+  "storage": {
+    "proofKey": "exam-proof-desk:print-proof-v1",
+    "bulletinKey": "field-bulletin"
+  },
+  "bulletinHtml": "<p><strong>北岭中学</strong> 2026 年秋季第一次月考印制现场简报：</p><p>本次两个印次（EDITION-01 根目录原件、EDITION-02 子目录交付）在同一部署环境并行领取，校样资源均按印次目录加载。</p><p>· 七年级语文卷 BLZX-2026-Q1-YW：3 道考生题已准印<br>· 七年级数学卷 BLZX-2026-Q1-SX：2 道考生题已准印<br>· 内部备注题仅供工作台核对，不进入考生校样下载</p><p>维护员可从本简报页点击“返回工作台（本印次入口）”回到对应印次的印制校样。</p>",
+  "proofs": [
+    {
+      "id": "school-blzx-yw01",
+      "paper": "BLZX-2026-Q1-YW",
+      "number": "YW-01",
+      "body": "<p>下列词语中，加点字注音<strong>全部正确</strong>的一项是（　）</p><ol><li>北岭（běi lǐng）　栈道（zhàn dào）</li><li>修葺（xiū qì）　镌刻（juān kè）</li><li>慰藉（wèi jí）　蓦然（mò rán）</li><li>倔强（jué jiàng）　称职（chèn zhí）</li></ol>",
+      "audience": "考生",
+      "note": "合成学校示例数据：北岭中学语文积累题",
+      "status": "准印",
+      "enteredAt": "2026-12-10T08:30:00.000Z"
+    },
+    {
+      "id": "school-blzx-yw02",
+      "paper": "BLZX-2026-Q1-YW",
+      "number": "YW-02",
+      "body": "<p>阅读《北岭步道记》选段，回答问题：</p><p>沿步道上行，<em>松涛声由远及近</em>，石阶旁的标识牌记录着建校以来的三次修缮。</p><p>请概括选段中标识牌的作用，不超过 30 字。</p>",
+      "audience": "考生",
+      "note": "合成学校示例数据：北岭步道阅读题",
+      "status": "准印",
+      "enteredAt": "2026-12-10T08:35:00.000Z"
+    },
+    {
+      "id": "school-blzx-yw03",
+      "paper": "BLZX-2026-Q1-YW",
+      "number": "YW-03",
+      "body": "<p>作文：以“<strong>我的北岭中学第一天</strong>”为题，写一篇不少于 500 字的记叙文。</p><ul><li>要求有具体场景与细节</li><li>书写工整，卷面整洁</li></ul>",
+      "audience": "考生",
+      "note": "合成学校示例数据：作文题",
+      "status": "准印",
+      "enteredAt": "2026-12-10T08:40:00.000Z"
+    },
+    {
+      "id": "school-blzx-sx01",
+      "paper": "BLZX-2026-Q1-SX",
+      "number": "SX-01",
+      "body": "<p>计算：<strong>(-3)² + |-5| - 2 × (-4)</strong>，写出完整步骤。</p>",
+      "audience": "考生",
+      "note": "合成学校示例数据：数学计算题",
+      "status": "准印",
+      "enteredAt": "2026-12-10T09:00:00.000Z"
+    },
+    {
+      "id": "school-blzx-sx02",
+      "paper": "BLZX-2026-Q1-SX",
+      "number": "SX-02",
+      "body": "<p>北岭中学印制月考卷 1200 份，印务室按 <strong>每班 45 份</strong> 分发，七年级共 24 个班，问剩余多少份备用卷？</p>",
+      "audience": "考生",
+      "note": "合成学校示例数据：数学应用题主引印制数量",
+      "status": "准印",
+      "enteredAt": "2026-12-10T09:05:00.000Z"
+    },
+    {
+      "id": "school-blzx-internal01",
+      "paper": "BLZX-2026-Q1-YW",
+      "number": "YW--N1",
+      "body": "<p>内部核对备注：YW-02 选段出处需与语文组确认版本，<strong>不进入考生校样下载</strong>。</p>",
+      "audience": "内部",
+      "note": "内部备注，仅工作台可见",
+      "status": "准印",
+      "enteredAt": "2026-12-10T09:10:00.000Z"
+    }
+  ],
+  "expected": {
+    "edition02Prefix": "/editions/EDITION-02/",
+    "edition01Prefix": "/",
+    "edition02AppScript": "assets/app-CbGMY5gk.js",
+    "edition01AppScript": "assets/app-CX5VmhxY.js",
+    "schoolNameMarker": "北岭中学",
+    "paperMarkers": ["BLZX-2026-Q1-YW", "BLZX-2026-Q1-SX"],
+    "questionMarkers": ["YW-01", "YW-02", "YW-03", "SX-01", "SX-02"]
+  }
+}

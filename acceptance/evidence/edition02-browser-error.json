@@ -1,0 +1,9 @@
+{
+  "script": "assets/app-CbGMY5gk.js",
+  "line": 27,
+  "column": 303,
+  "fullScriptUrl": "http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js",
+  "message": "[proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z",
+  "stack": "Error: [proof-diagnostic] 印制交付脚本自检报错｜印次=EDITION-02｜时间=2026-12-12T07:31:45.921Z\n    at vd (http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js:27:303)\n    at http://127.0.0.1:5173/editions/EDITION-02/assets/app-CbGMY5gk.js:27:1720",
+  "edition": "EDITION-02"
+}
